@@ -1,0 +1,6 @@
+{
+  "name": "ApexFit Workout & Routine Tracker",
+  "description": "Daily gym workout logging with live rest timer, plate calculator, progress analytics charts, and personalized routine builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
