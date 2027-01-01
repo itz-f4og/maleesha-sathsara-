@@ -20,9 +20,12 @@ import { MealPlannerView } from './components/nutrition/MealPlannerView';
 import { ProgressAnalyticsView } from './components/analytics/ProgressAnalyticsView';
 import { WorkoutHistoryView } from './components/history/WorkoutHistoryView';
 import { EXERCISE_DATABASE } from './data/exercises';
+import { StartupSplash } from './components/startup/StartupSplash';
+import { AnimatePresence } from 'motion/react';
 import { Dumbbell, Calendar, Play } from 'lucide-react';
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
   const [activeTab, setActiveTab] = useState<'schedule' | 'workout' | 'routines' | 'meals' | 'analytics' | 'history'>('schedule');
 
   // Core application state
@@ -277,6 +280,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-lime-500/20 selection:text-lime-300">
+      <AnimatePresence>
+        {showSplash && <StartupSplash onComplete={() => setShowSplash(false)} />}
+      </AnimatePresence>
+
       {/* Universal 3-Zone Top Bar */}
       <TopBar
         activeTab={activeTab}

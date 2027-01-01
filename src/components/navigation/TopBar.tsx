@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Dumbbell, Calendar, Utensils, TrendingUp, BookOpen, Clock } from 'lucide-react';
 import { UserSettings } from '../../types';
+import apexfitLogo from '../../assets/images/apexfit_logo_1798815686459.jpg';
 
 interface TopBarProps {
   activeTab: 'schedule' | 'workout' | 'routines' | 'meals' | 'analytics' | 'history';
@@ -21,6 +22,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   settings,
   onUpdateSettings
 }) => {
+  const [logoError, setLogoError] = useState(false);
+
   // Check if gym is currently open (6:00 AM to 11:00 PM)
   const currentHour = new Date().getHours();
   const isGymOpen = currentHour >= settings.gymOpenHour && currentHour < settings.gymCloseHour;
@@ -43,12 +46,22 @@ export const TopBar: React.FC<TopBarProps> = ({
             onClick={() => setActiveTab('schedule')}
             className="flex items-center gap-2.5 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 rounded-md"
           >
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-lime-400 to-lime-600 flex items-center justify-center shadow-lg shadow-lime-500/20 text-slate-950">
-              <Dumbbell className="w-5 h-5 stroke-[2.5]" />
+            <div className="w-9 h-9 rounded-lg bg-[#030504] border border-emerald-500/30 flex items-center justify-center overflow-hidden shadow-lg shadow-emerald-950/50 shrink-0">
+              {!logoError ? (
+                <img
+                  src={apexfitLogo}
+                  alt="ApexFit logo"
+                  referrerPolicy="no-referrer"
+                  onError={() => setLogoError(true)}
+                  className="w-full h-full object-contain scale-110"
+                />
+              ) : (
+                <Dumbbell className="w-5 h-5 stroke-[2.5] text-lime-400" />
+              )}
             </div>
             <div>
               <span className="text-xl font-extrabold tracking-tight text-white group-hover:text-lime-400 transition-colors">
-                ApexFit
+                Apex<span className="text-lime-400">Fit</span>
               </span>
               <span className="text-[11px] text-slate-400 font-mono tracking-tight block">
                 6:00 AM – 11:00 PM
